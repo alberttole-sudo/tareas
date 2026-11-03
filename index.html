@@ -225,6 +225,32 @@ ol.steps b{color:var(--ink)}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 
 .btn,.pill,.fab,.linkbtn,.quick button,.banner button,.meta .tag,.field>label,.field>.lbl,.cats label,.toast,.num,.progress,.stats{font-family:var(--f-ui)}
+.tab{position:relative}
+.tab .bdg{position:absolute;top:7px;left:calc(50% + 5px);min-width:17px;height:17px;border-radius:99px;background:var(--today-bg);color:var(--today-ink);font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px;font-variant-numeric:tabular-nums}
+.qbox{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px}
+.qadd{display:flex;gap:8px}
+.qbox .qadd input{background:var(--bg)}
+.qbox .lbl2{display:block;margin:10px 2px 6px}
+.qcat{display:flex;flex-wrap:wrap;align-items:center;gap:6px;scrollbar-width:none}
+.qcat::-webkit-scrollbar{display:none}
+.qbox .lbl2,.flbl{flex:none;font-family:var(--f-ui);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.qcat button{flex:none;display:inline-flex;align-items:center;gap:6px;font-family:var(--f-ui);font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 11px;color:var(--ink)}
+.qcat button i{width:8px;height:8px;border-radius:50%;background:var(--cat,var(--muted))}
+.qcat button[aria-pressed="true"]{background:color-mix(in srgb,var(--cat,var(--accent)) 16%,var(--surface));border-color:var(--cat,var(--accent))}
+.qadd input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:13px 14px;font-size:16px}
+.qadd input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 18%,transparent)}
+.qadd button{flex:none;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-family:var(--f-ui);font-weight:600;font-size:14px;padding:0 16px}
+.fchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:2px 0 4px;margin-top:14px;scrollbar-width:none}
+.fchips::-webkit-scrollbar{display:none}
+.fchips button{flex:none;display:inline-flex;align-items:center;gap:6px;font-family:var(--f-ui);font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;color:var(--ink)}
+.fchips button i{width:8px;height:8px;border-radius:50%;background:var(--cat)}
+.fchips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.fchips button[aria-pressed="true"] i{background:var(--accent-ink)}
+.meta .age{color:var(--muted)}
+.quick button.plan{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.goP{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:16px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-family:var(--f-ui);font-size:14px;color:var(--ink);text-align:left}
+.goP b{color:var(--gold)}
+.goP svg{flex:none;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:380px){.hday{font-size:30px}.cell{min-height:70px}.chip{font-size:9.5px}.tab{font-size:11px}}
 </style>
@@ -245,6 +271,8 @@ ol.steps b{color:var(--ink)}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 13v4M12 13v4M16 13v4"/></svg>Semana</button>
   <button class="tab" type="button" data-v="mes">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Mes</button>
+  <button class="tab" type="button" data-v="pendientes">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h5l1.5 3h5l1.5-3h5"/><path d="M5.5 5h13l2.5 8v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6z"/></svg>Pendientes</button>
   <button class="tab" type="button" data-v="ajustes">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ajustes</button>
 </div></nav>
@@ -313,13 +341,17 @@ function seed(){
     mk("Cumpleaños de Laura", addDays(t,2), {cat:"personal", prio:true}),
     mk("Revisión del coche", addDays(t,5), {time:"09:30", cat:"personal"}),
     mk("Entregar informe", addDays(t,9), {cat:"trabajo"}),
-    mk("Pagar el alquiler", first, {repeat:"monthly", cat:"casa"})
+    mk("Pagar el alquiler", first, {repeat:"monthly", cat:"casa"}),
+    mk("Limpiar el garaje", "", {cat:"casa", created:Date.now()-34*DAY}),
+    mk("Formatear el ordenador", "", {cat:"personal", created:Date.now()-12*DAY, subs:[{id:"a",text:"Copia de seguridad de fotos"},{id:"b",text:"Descargar Windows en un USB"}]}),
+    mk("Pintar la puerta del balcón", "", {cat:"casa", created:Date.now()-5*DAY}),
+    mk("Renovar el DNI", "", {cat:"personal", prio:true, created:Date.now()-2*DAY})
   ];
 }
 
 const catOf = t => state.cats.find(c => c.id === t.cat) || null;
 function occursOn(t,s){
-  if (s < t.date) return false;
+  if (!t.date || s < t.date) return false;
   if (t.skip && t.skip.includes(s)) return false;
   const d = parse(s);
   switch (t.repeat) {
@@ -339,11 +371,12 @@ function setDone(t,s,v){
 const subKey = (t,s) => t.repeat === "none" ? "x" : s;
 const subDoneList = (t,s) => (t.subDone && t.subDone[subKey(t,s)]) || [];
 const sortFn = (a,b) => (b.t.prio - a.t.prio) || (a.t.time||"99").localeCompare(b.t.time||"99") || a.t.title.localeCompare(b.t.title,"es");
+const undatedOpen = () => state.tasks.filter(t => !t.date && !t.done);
 function onDay(s){ return state.tasks.filter(t => occursOn(t,s)).map(t => ({t, s, done:isDone(t,s)})).sort(sortFn); }
-function overdue(){ const td = today(); return state.tasks.filter(t => t.repeat==="none" && !t.done && t.date < td).map(t => ({t, s:t.date, done:false, late:true})).sort((a,b)=>(b.t.prio-a.t.prio)||a.s.localeCompare(b.s)); }
+function overdue(){ const td = today(); return state.tasks.filter(t => t.repeat==="none" && !t.done && t.date && t.date < td).map(t => ({t, s:t.date, done:false, late:true})).sort((a,b)=>(b.t.prio-a.t.prio)||a.s.localeCompare(b.s)); }
 
 /* ---------- navegación ---------- */
-const VIEWS = ["hoy","semana","mes","ajustes"];
+const VIEWS = ["hoy","semana","mes","pendientes","ajustes"];
 let view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "hoy";
 let showDone = false;
 let selDate = today();
@@ -354,12 +387,12 @@ const $view = document.getElementById("view");
 function go(v){ view = v; try { history.replaceState(null,"","#"+v); } catch(e) {} render(); window.scrollTo(0,0); }
 document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => go(b.dataset.v)));
 window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (VIEWS.includes(v) && v!==view){ view=v; render(); } });
-document.getElementById("fab").addEventListener("click", () => openSheet(null, view==="mes" ? selDate : today()));
+document.getElementById("fab").addEventListener("click", () => openSheet(null, view==="pendientes" ? "" : view==="mes" ? selDate : today()));
 
 function render(){
   document.querySelectorAll(".tab").forEach(b => { if (b.dataset.v===view) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   document.getElementById("fab").hidden = view === "ajustes";
-  if (view === "hoy") renderToday(); else if (view === "semana") renderWeek(); else if (view === "mes") renderMonth(); else renderSettings();
+  if (view === "hoy") renderToday(); else if (view === "semana") renderWeek(); else if (view === "mes") renderMonth(); else if (view === "pendientes") renderPending(); else renderSettings();
 }
 
 /* ---------- iconos ---------- */
@@ -376,6 +409,7 @@ const I_X = ICO('<path d="M6 6l12 12M18 6L6 18"/>',16);
 function rowHTML(o){
   const t = o.t, c = catOf(t), meta = [];
   if (o.late) meta.push('<span class="w">Atrasada · '+shortDate(o.s)+'</span>');
+  if (o.undated && !o.done) { const ag = t.created ? Math.floor((Date.now()-t.created)/DAY) : null; if (ag !== null) meta.push('<span class="age">'+(ag===0?'Apuntada hoy':ag===1?'Apuntada ayer':'Apuntada hace '+ag+' días')+'</span>'); }
   if (c) meta.push('<span class="cat" style="--cat:'+c.color+'"><i></i>'+esc(c.name)+'</span>');
   if (t.time) meta.push('<span>'+esc(t.time)+'</span>');
   if (t.repeat !== "none") meta.push('<span>'+I_REP+' '+REP[t.repeat]+'</span>');
@@ -384,7 +418,7 @@ function rowHTML(o){
   if (t.ex) meta.push('<span class="tag">Ejemplo</span>');
   const sd = subDoneList(t,o.s);
   const subs = t.subs.length && !o.done ? '<ul class="subs">'+t.subs.map(x => '<li><button type="button" class="sub'+(sd.includes(x.id)?' on':'')+'" data-sub="'+x.id+'"><span class="box">'+CHECK+'</span><span>'+esc(x.text)+'</span></button></li>').join("")+'</ul>' : '';
-  const quick = o.late ? '<div class="quick"><button type="button" data-move="0">Pasar a hoy</button><button type="button" data-move="1">Mañana</button></div>' : '';
+  const quick = o.undated && !o.done ? '<div class="quick"><button type="button" class="plan" data-plan="0">Hoy</button><button type="button" data-plan="1">Mañana</button><button type="button" data-plan="w">Este finde</button><button type="button" data-plan="pick">Elegir fecha</button></div>' : o.late ? '<div class="quick"><button type="button" data-move="0">Pasar a hoy</button><button type="button" data-move="1">Mañana</button></div>' : '';
   return '<li class="trow" data-id="'+t.id+'" data-s="'+o.s+'"><div class="swbg"><span class="l">✓ Hecha</span><span class="r">Borrar</span></div>'
     +'<div class="task'+(o.done?' done':'')+(o.late?' overdue':'')+(t.prio&&!o.done?' prio':'')+'"'+(c?' style="--cat:'+c.color+'"':'')+'>'
     +'<button class="check" type="button" aria-label="'+(o.done?'Marcar como pendiente':'Marcar como hecha')+'">'+CHECK+'</button>'
@@ -433,6 +467,12 @@ function bindRows(root, removeOnDone){
     li.querySelectorAll("[data-move]").forEach(b => b.addEventListener("click", () => {
       const old = t.date; t.date = addDays(today(), +b.dataset.move); save(); render();
       toast(b.dataset.move==="0" ? "Movida a hoy" : "Movida a mañana", () => { t.date = old; save(); render(); });
+    }));
+    li.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => {
+      const k = b.dataset.plan, td = today(), wdN = parse(td).getDay();
+      if (k === "pick") { openPlan(t); return; }
+      const d = k === "w" ? (wdN === 6 || wdN === 0 ? td : addDays(td, 6 - wdN)) : addDays(td, +k);
+      planTask(t, d);
     }));
     bindSwipe(li, () => complete(t,s,li,removeOnDone), () => removeTask(t,s,li));
   });
@@ -500,9 +540,12 @@ function renderToday(){
     h += '<button class="linkbtn" type="button" id="tgDone">'+(showDone?'Ocultar':'Ver')+' completadas ('+done.length+')</button>';
     if (showDone) h += '<ul class="list">'+done.map(rowHTML).join("")+'</ul>';
   }
+  const np = undatedOpen().length;
+  if (np) h += '<button type="button" class="goP" id="goP"><span>Ver tareas pendientes sin fecha</span>'+ICO('<path d="M9 6l6 6-6 6"/>',18)+'</button>';
   if (total || late.length) h += '<p class="tip">Desliza una tarea a la derecha para completarla o a la izquierda para borrarla.</p>';
   $view.innerHTML = h;
   bindRows($view, true);
+  if (np) document.getElementById("goP").addEventListener("click", () => go("pendientes"));
   const on = (id,fn) => { const el = document.getElementById(id); if (el) el.addEventListener("click", fn); };
   on("tgDone", () => { showDone = !showDone; render(); });
   on("rmEx", () => { state.tasks = state.tasks.filter(t => !t.ex); save(); render(); toast("Ejemplos eliminados"); });
@@ -512,6 +555,65 @@ function renderToday(){
     const moved = late.map(o => [o.t, o.t.date]);
     moved.forEach(([t]) => t.date = td); save(); render();
     toast(moved.length+" tareas movidas a hoy", () => { moved.forEach(([t,old]) => t.date = old); save(); render(); });
+  });
+}
+
+/* ---------- vista Pendientes ---------- */
+let pFilter = "", pCat = "", showDoneP = false;
+function planTask(t, d){
+  t.date = d; delete t.ex; save(); render();
+  const td = today();
+  toast("Planificada para "+(d===td ? "hoy" : d===addDays(td,1) ? "mañana" : "el "+longDate(d)), () => { t.date = ""; save(); render(); });
+}
+function openPlan(t){
+  $sheet.innerHTML = '<div class="scrim" id="scrim"><form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sheetT" novalidate><div class="grab"></div><h2 id="sheetT">¿Cuándo la harás?</h2>'
+    +'<p class="hint" style="margin:-6px 0 14px">'+esc(t.title)+'</p>'
+    +'<div class="two"><div class="field"><label for="pDate">Día</label><input id="pDate" type="date" value="'+addDays(today(),1)+'" min="'+today()+'"></div><div class="field"><label for="pTime">Hora (opcional)</label><input id="pTime" type="time"></div></div>'
+    +'<div class="actions"><span class="grow"></span><button class="btn" type="button" id="pCancel">Cancelar</button><button class="btn primary" type="submit">Planificar</button></div></form></div>';
+  document.getElementById("scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
+  document.getElementById("pCancel").addEventListener("click", closeSheet);
+  document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault(); const d = document.getElementById("pDate").value; if (!d) return;
+    const tm = document.getElementById("pTime").value; if (tm) t.time = tm;
+    closeSheet(); planTask(t, d);
+  });
+}
+function renderPending(){
+  const open = undatedOpen(), doneL = state.tasks.filter(t => !t.date && t.done);
+  const cats = state.cats.filter(c => open.some(t => t.cat === c.id));
+  if (pFilter && !cats.some(c => c.id === pFilter)) pFilter = "";
+  const list = open.filter(t => !pFilter || t.cat === pFilter).sort((a,b) => (b.prio - a.prio) || ((a.created||0) - (b.created||0)) || a.title.localeCompare(b.title,"es"));
+  let h = '<div class="eyebrow">Sin fecha</div><h1 class="hday">Pendientes</h1>'
+    +'<div class="hsub">Lo que quieres hacer algún día, sin prisa</div>';
+  if (pCat && !state.cats.some(c => c.id === pCat)) pCat = "";
+  h += '<div class="qbox"><form class="qadd" id="qadd" novalidate><input id="qText" maxlength="140" autocomplete="off" placeholder="Limpiar garaje, formatear el ordenador…" aria-label="Nueva tarea pendiente"><button type="submit">Añadir</button></form>'
+    +'<div class="lbl2">Categoría</div><div class="qcat" role="radiogroup" aria-label="Categoría"><button type="button" data-qc="" aria-pressed="'+(!pCat)+'">Ninguna</button>'
+    +state.cats.map(c => '<button type="button" data-qc="'+c.id+'" aria-pressed="'+(pCat===c.id)+'" style="--cat:'+c.color+'"><i></i>'+esc(c.name)+'</button>').join("")+'</div></div>';
+  if (cats.length > 1) h += '<div class="fchips"><span class="flbl">Ver</span><button type="button" data-f="" aria-pressed="'+(!pFilter)+'">Todas</button>'+cats.map(c => '<button type="button" data-f="'+c.id+'" aria-pressed="'+(pFilter===c.id)+'" style="--cat:'+c.color+'"><i></i>'+esc(c.name)+'</button>').join("")+'</div>';
+  if (list.length) h += '<ul class="list" style="margin-top:12px">'+list.map(t => rowHTML({t, s:"", done:false, undated:true})).join("")+'</ul>';
+  else h += '<div class="empty" style="margin-top:16px"><b>'+(open.length ? 'Nada en esta categoría' : 'Bandeja vacía')+'</b>'+(open.length ? 'Prueba con otra categoría.' : 'Escribe arriba cualquier cosa que quieras hacer algún día. Cuando decidas cuándo, pulsa «Hoy», «Mañana» o «Elegir fecha».')+'</div>';
+  if (doneL.length) {
+    h += '<div class="row" style="margin-top:14px;align-items:center"><button class="linkbtn" type="button" id="tgDoneP">'+(showDoneP?'Ocultar':'Ver')+' hechas ('+doneL.length+')</button>'+(showDoneP?'<button class="linkbtn" type="button" id="clrDone" style="color:var(--del);margin-left:auto">Borrar hechas</button>':'')+'</div>';
+    if (showDoneP) h += '<ul class="list">'+doneL.map(t => rowHTML({t, s:"", done:true, undated:true})).join("")+'</ul>';
+  }
+  if (open.length) h += '<p class="tip">Toca una tarea para añadirle categoría, notas o subtareas. Desliza a la derecha para completarla o a la izquierda para borrarla.</p>';
+  $view.innerHTML = h;
+  bindRows($view, true);
+  const q = document.getElementById("qText");
+  document.getElementById("qadd").addEventListener("submit", e => {
+    e.preventDefault(); const v = q.value.trim(); if (!v) { q.focus(); return; }
+    state.tasks.push(Object.assign(DEF_TASK(), {id:uid(), title:v, date:"", cat:pCat, created:Date.now()}));
+    save(); render(); toast("Guardada en Pendientes");
+    const nq = document.getElementById("qText"); if (nq) nq.focus();
+  });
+  $view.querySelectorAll("[data-qc]").forEach(b => b.addEventListener("click", () => {
+    pCat = b.dataset.qc; $view.querySelectorAll("[data-qc]").forEach(x => x.setAttribute("aria-pressed", x === b)); q.focus();
+  }));
+  $view.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { pFilter = b.dataset.f; render(); }));
+  const tg = document.getElementById("tgDoneP"); if (tg) tg.addEventListener("click", () => { showDoneP = !showDoneP; render(); });
+  const cl = document.getElementById("clrDone"); if (cl) cl.addEventListener("click", () => {
+    const removed = state.tasks.filter(t => !t.date && t.done); state.tasks = state.tasks.filter(t => !(!t.date && t.done)); save(); render();
+    toast(removed.length+" tarea"+(removed.length===1?'':'s')+" borrada"+(removed.length===1?'':'s'), () => { state.tasks = state.tasks.concat(removed); save(); render(); });
   });
 }
 
@@ -655,7 +757,7 @@ function renderSettings(){
 function restore(txt){
   try {
     const data = JSON.parse(txt), tasks = Array.isArray(data) ? data : data.tasks;
-    if (!Array.isArray(tasks) || tasks.some(t => !t || typeof t.title!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(t.date))) throw 0;
+    if (!Array.isArray(tasks) || tasks.some(t => !t || typeof t.title!=="string" || !/^(\d{4}-\d{2}-\d{2})?$/.test(t.date||""))) throw 0;
     state.tasks = tasks.map(t => Object.assign(DEF_TASK(),{id:uid()},t));
     if (data && Array.isArray(data.cats)) state.cats = data.cats;
     save(); render(); toast("Copia restaurada: "+tasks.length+" tareas");
@@ -670,7 +772,8 @@ function repeatLabels(s){
 }
 function openSheet(t, s){
   const editing = !!t;
-  const date = editing ? t.date : s;
+  const undated = editing ? !t.date : s === "";
+  const date = (editing ? t.date : s) || today();
   const labels = repeatLabels(date);
   let subs = editing ? t.subs.map(x => ({id:x.id, text:x.text})) : [];
   let subOn = editing ? subDoneList(t,s).slice() : [];
@@ -678,15 +781,16 @@ function openSheet(t, s){
   $sheet.innerHTML = '<div class="scrim" id="scrim"><form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sheetT">'
     +'<div class="grab"></div><h2 id="sheetT">'+(editing?'Editar tarea':'Nueva tarea')+'</h2>'
     +'<div class="field"><label for="fTitle">Qué hay que hacer</label><input id="fTitle" required maxlength="140" autocomplete="off" placeholder="Ej.: Llamar al banco" value="'+(editing?esc(t.title):'')+'"></div>'
-    +'<div class="two"><div class="field"><label for="fDate">'+(editing&&t.repeat!=="none"?'Empieza el':'Día')+'</label><input id="fDate" type="date" required value="'+date+'"></div>'
-    +'<div class="field"><label for="fTime">Hora (opcional)</label><input id="fTime" type="time" value="'+(editing?esc(t.time||''):'')+'"></div></div>'
+    +'<label class="switch" for="fNoDate"><span><b>Sin fecha</b><small>Se guarda en Pendientes hasta que la planifiques</small></span><input type="checkbox" id="fNoDate"'+(undated?' checked':'')+'></label>'
+    +'<div id="dateBox"'+(undated?' hidden':'')+'><div class="two"><div class="field"><label for="fDate">'+(editing&&t.repeat!=="none"?'Empieza el':'Día')+'</label><input id="fDate" type="date" value="'+date+'"></div>'
+    +'<div class="field"><label for="fTime">Hora (opcional)</label><input id="fTime" type="time" value="'+(editing?esc(t.time||''):'')+'"></div></div></div>'
     +'<div class="field"><span class="lbl">Categoría</span><div class="cats" role="radiogroup">'
       +'<input class="none" type="radio" name="fCat" id="fc-none" value=""'+(curCat===""?' checked':'')+'><label for="fc-none">Ninguna</label>'
       + state.cats.map(c => '<input type="radio" name="fCat" id="fc-'+c.id+'" value="'+c.id+'"'+(curCat===c.id?' checked':'')+' style="--cat:'+c.color+'"><label for="fc-'+c.id+'" style="--cat:'+c.color+'"><i></i>'+esc(c.name)+'</label>').join("")
     +'</div></div>'
     +'<label class="switch" for="fPrio"><span><b>Importante</b><small>Sale la primera y destaca en el calendario</small></span><input type="checkbox" id="fPrio"'+(editing&&t.prio?' checked':'')+'></label>'
-    +'<div class="field"><label for="fRep">Repetir</label><select id="fRep">'+Object.keys(REP).map(k=>'<option value="'+k+'"'+((editing?t.repeat:"none")===k?' selected':'')+'>'+labels[k]+'</option>').join("")+'</select></div>'
-    +(editing&&t.repeat!=="none"?'<p class="hint">Los cambios se aplican a toda la serie.</p>':'')
+    +'<div id="repBox"'+(undated?' hidden':'')+'><div class="field"><label for="fRep">Repetir</label><select id="fRep">'+Object.keys(REP).map(k=>'<option value="'+k+'"'+((editing?t.repeat:"none")===k?' selected':'')+'>'+labels[k]+'</option>').join("")+'</select></div>'
+    +(editing&&t.repeat!=="none"?'<p class="hint">Los cambios se aplican a toda la serie.</p>':'')+'</div>'
     +'<div class="field"><span class="lbl">Subtareas</span><div class="subedit" id="subEdit"></div><button class="linkbtn" type="button" id="addSub" style="align-self:flex-start">+ Añadir subtarea</button></div>'
     +'<div class="field"><label for="fNotes">Notas</label><textarea id="fNotes" maxlength="2000" placeholder="Detalles, direcciones, teléfonos…">'+(editing?esc(t.notes||''):'')+'</textarea></div>'
     +'<div class="actions">'+(editing?'<button class="btn danger" type="button" id="fDel">Eliminar</button>':'')
@@ -709,25 +813,29 @@ function openSheet(t, s){
   document.getElementById("addSub").addEventListener("click", () => { subs.push({id:uid(),text:""}); drawSubs(true); });
 
   if (!editing) setTimeout(() => title.focus(), 60);
+  const fNo = document.getElementById("fNoDate");
+  fNo.addEventListener("change", () => { document.getElementById("dateBox").hidden = document.getElementById("repBox").hidden = fNo.checked; });
   fDate.addEventListener("change", () => { if (!fDate.value) return; const L = repeatLabels(fDate.value); [...fRep.options].forEach(o => o.textContent = L[o.value]); });
   document.getElementById("scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
   document.getElementById("fCancel").addEventListener("click", closeSheet);
   form.addEventListener("submit", e => {
     e.preventDefault();
-    const v = title.value.trim(); if (!v || !fDate.value) return;
+    const v = title.value.trim(); if (!v) { title.focus(); return; }
+    const noDate = fNo.checked; if (!noDate && !fDate.value) { fDate.focus(); return; }
     const cleanSubs = subs.map(x => ({id:x.id, text:x.text.trim()})).filter(x => x.text);
     const data = {
-      title:v, date:fDate.value, time:document.getElementById("fTime").value, repeat:fRep.value,
+      title:v, date:noDate ? "" : fDate.value, time:noDate ? "" : document.getElementById("fTime").value, repeat:noDate ? "none" : fRep.value,
       cat:(form.querySelector('input[name=fCat]:checked')||{}).value||"", prio:document.getElementById("fPrio").checked,
       notes:document.getElementById("fNotes").value.trim(), subs:cleanSubs
     };
-    const target = editing ? t : Object.assign(DEF_TASK(),{id:uid()});
+    const target = editing ? t : Object.assign(DEF_TASK(),{id:uid(), created:Date.now()});
+    if (editing && noDate && t.date && !t.created) t.created = Date.now();
     if (editing && data.repeat !== t.repeat && data.repeat === "none") t.done = false;
     Object.assign(target, data); delete target.ex;
     target.subDone = target.subDone || {};
     target.subDone[subKey(target, editing ? s : data.date)] = subOn.filter(id => cleanSubs.some(x => x.id===id));
     if (!editing) state.tasks.push(target);
-    save(); closeSheet(); render(); toast(editing ? "Tarea guardada" : "Tarea añadida");
+    save(); closeSheet(); render(); toast(noDate ? (editing ? "Guardada en Pendientes" : "Añadida a Pendientes") : editing ? "Tarea guardada" : "Tarea añadida");
   });
   const del = document.getElementById("fDel");
   if (del) del.addEventListener("click", () => {
