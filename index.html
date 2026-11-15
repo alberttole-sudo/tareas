@@ -258,6 +258,17 @@ ol.steps b{color:var(--ink)}
 .goP{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:16px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-family:var(--f-ui);font-size:14px;color:var(--ink);text-align:left}
 .goP b{color:var(--gold)}
 .goP svg{flex:none;color:var(--muted)}
+.focus{display:block;width:100%;text-align:left;margin-top:14px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:12px 14px;color:var(--ink)}
+.focus .fl{display:flex;align-items:center;gap:6px;font-family:var(--f-ui);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.focus .fl svg{width:13px;height:13px}
+.focus .ft{display:block;font-family:var(--f-display);font-style:italic;font-size:22px;line-height:1.2;margin-top:4px;white-space:pre-line;overflow-wrap:anywhere}
+.focus.empty{border:1px dashed var(--line);border-left:3px solid color-mix(in srgb,var(--gold) 45%,var(--line))}
+.focus.empty .ft{font-family:var(--f-ui);font-style:normal;font-size:14px;color:var(--muted)}
+.focus .fr{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.focus .fr button{font-family:var(--f-ui);font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:5px 12px;color:var(--ink)}
+.focus .fr button.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.focus.ro{cursor:default}
+.wfocus{margin:12px 0 4px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:380px){.hday{font-size:30px}.cell{min-height:70px}.chip{font-size:9.5px}.tab{font-size:11px}}
 </style>
@@ -326,6 +337,7 @@ let state = null;
 try { const raw = localStorage.getItem(KEY); if (raw) state = JSON.parse(raw); } catch(e) {}
 if (!state || !Array.isArray(state.tasks)) state = { tasks: null };
 if (!Array.isArray(state.cats)) state.cats = DEF_CATS();
+if (!state.focus || typeof state.focus !== "object") state.focus = {};
 if (!state.since) state.since = Date.now();
 { const OLD = ["#3B63E0","#1E9E6A","#C27A06","#D9455F","#8B5CD6","#0E9AAE","#E06A2C","#6B7489"];
   state.cats.forEach(c => { const i = OLD.indexOf(c.color); if (i >= 0) c.color = COLORS[i]; }); }
@@ -529,6 +541,41 @@ function backupDue(){
 
 /* ---------- vista Hoy ---------- */
 let lastDone = null, progDay = null;
+/* ---------- foco de la semana ---------- */
+const I_COMPASS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>';
+function focusHTML(wk, cls){
+  const txt = (state.focus[wk]||"").trim(), cur = monday(today()), past = wk < cur;
+  if (txt) return '<button type="button" class="focus'+(cls?' '+cls:'')+(past?' ro':'')+'" data-focus="'+wk+'"'+(past?' disabled':'')+'><span class="fl">'+I_COMPASS+'Foco de la semana</span><span class="ft">'+esc(txt)+'</span></button>';
+  if (past) return '';
+  const prevW = addDays(wk,-7), prev = (state.focus[prevW]||"").trim();
+  if (prev && wk === cur) return '<div class="focus empty'+(cls?' '+cls:'')+'"><span class="fl">'+I_COMPASS+'Foco de la semana</span><span class="ft">La semana pasada fue «'+esc(prev)+'»</span><div class="fr"><button type="button" class="pri" data-frep="'+wk+'">Repetir</button><button type="button" data-focus="'+wk+'">Elegir otro</button></div></div>';
+  return '<button type="button" class="focus empty'+(cls?' '+cls:'')+'" data-focus="'+wk+'"><span class="fl">'+I_COMPASS+'Foco de la semana</span><span class="ft">+ ¿En qué quieres centrarte '+(wk===cur?'esta semana':'esa semana')+'?</span></button>';
+}
+function bindFocus(root){
+  root.querySelectorAll("[data-focus]").forEach(b => b.addEventListener("click", () => openFocus(b.dataset.focus)));
+  root.querySelectorAll("[data-frep]").forEach(b => b.addEventListener("click", () => { const w = b.dataset.frep; state.focus[w] = state.focus[addDays(w,-7)]; save(); render(); toast("Foco repetido para esta semana"); }));
+}
+function openFocus(wk){
+  const cur = state.focus[wk] || "", e = addDays(wk,6);
+  const ideas = ["Dormir bien","Cumplir con el gimnasio","Comer sano","Menos móvil","Leer cada noche","Ahorrar"];
+  $sheet.innerHTML = '<div class="scrim" id="scrim"><form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="sheetT" novalidate><div class="grab"></div><h2 id="sheetT">Foco de la semana</h2>'
+    +'<p class="hint" style="margin:-6px 0 12px">Semana '+isoWeek(wk)+' · '+shortDate(wk)+' – '+shortDate(e)+'. No es una tarea: es el rumbo que quieres darle a la semana.</p>'
+    +'<div class="field"><textarea id="fFocus" maxlength="120" rows="3" placeholder="Dormir bien, cumplir con el gimnasio…" style="width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;font-size:16px;resize:none">'+esc(cur)+'</textarea></div>'
+    +'<div class="fchips" style="margin-top:0">'+ideas.map(x => '<button type="button" data-idea="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div>'
+    +'<div class="actions" style="margin-top:14px">'+(cur?'<button class="btn danger" type="button" id="fClear">Quitar</button>':'')+'<span class="grow"></span><button class="btn" type="button" id="fCancel">Cancelar</button><button class="btn primary" type="submit">Guardar</button></div></form></div>';
+  const ta = document.getElementById("fFocus");
+  document.getElementById("scrim").addEventListener("click", ev => { if (ev.target.id === "scrim") closeSheet(); });
+  document.getElementById("fCancel").addEventListener("click", closeSheet);
+  document.querySelectorAll("[data-idea]").forEach(b => b.addEventListener("click", () => { ta.value = b.dataset.idea; ta.focus(); }));
+  const clr = document.getElementById("fClear"); if (clr) clr.addEventListener("click", () => { delete state.focus[wk]; save(); closeSheet(); render(); toast("Foco quitado", () => { state.focus[wk] = cur; save(); render(); }); });
+  document.getElementById("form").addEventListener("submit", ev => {
+    ev.preventDefault(); const v = ta.value.trim();
+    if (v) state.focus[wk] = v; else delete state.focus[wk];
+    save(); closeSheet(); render(); if (v) toast("Foco guardado");
+  });
+  setTimeout(() => ta.focus(), 60);
+}
+
 function renderToday(){
   const td = today(), list = onDay(td), late = overdue();
   const pending = list.filter(o => !o.done), done = list.filter(o => o.done);
@@ -536,7 +583,8 @@ function renderToday(){
   const d = parse(td), hasEx = state.tasks.some(t => t.ex);
   let h = '<div class="eyebrow">Semana '+isoWeek(td)+'</div>'
     +'<h1 class="hday">'+cap(DIAS[d.getDay()])+' <em>'+d.getDate()+'</em></h1>'
-    +'<div class="hsub">'+cap(MESES[d.getMonth()])+' de '+d.getFullYear()+'</div>';
+    +'<div class="hsub">'+cap(MESES[d.getMonth()])+' de '+d.getFullYear()+'</div>'
+    + focusHTML(monday(td));
   if (total) {
     const all = done.length === total, grew = lastDone !== null && progDay === td && done.length > lastDone;
     h += '<div class="progress'+(all?' all':'')+(all&&grew?' flash':'')+'"><span>'+(all ? '¡Todo hecho!' : done.length+' de '+total+' hechas')+'</span><div class="segs" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+done.length+'">'
@@ -557,7 +605,7 @@ function renderToday(){
   if (np) h += '<button type="button" class="goP" id="goP"><span>Ver tareas pendientes sin fecha</span>'+ICO('<path d="M9 6l6 6-6 6"/>',18)+'</button>';
   if (total || late.length) h += '<p class="tip">Desliza una tarea a la derecha para completarla o a la izquierda para borrarla.</p>';
   $view.innerHTML = h;
-  bindRows($view, true);
+  bindRows($view, true); bindFocus($view);
   if (np) document.getElementById("goP").addEventListener("click", () => go("pendientes"));
   const on = (id,fn) => { const el = document.getElementById(id); if (el) el.addEventListener("click", fn); };
   on("tgDone", () => { showDone = !showDone; render(); });
@@ -640,7 +688,8 @@ function renderWeek(){
   let h = '<div class="mhead"><h1>Semana '+isoWeek(weekCursor)+'<span class="sub2">'+range+' '+b.getFullYear()+'</span></h1>'
     +'<button class="pill" type="button" id="wToday">Hoy</button>'
     +'<button class="icbtn" type="button" id="wPrev" aria-label="Semana anterior">'+ARROW_L+'</button>'
-    +'<button class="icbtn" type="button" id="wNext" aria-label="Semana siguiente">'+ARROW_R+'</button></div>';
+    +'<button class="icbtn" type="button" id="wNext" aria-label="Semana siguiente">'+ARROW_R+'</button></div>'
+    + focusHTML(weekCursor, "wfocus");
   for (let i=0;i<7;i++){
     const s = addDays(weekCursor,i), d = parse(s);
     const list = onDay(s).map(o => Object.assign(o,{late: !o.done && o.t.repeat==="none" && s < td}));
@@ -649,7 +698,7 @@ function renderWeek(){
       +(list.length ? '<ul class="list">'+list.map(rowHTML).join("")+'</ul>' : '<div class="none">Sin tareas</div>')+'</section>';
   }
   $view.innerHTML = h;
-  bindRows($view, false);
+  bindRows($view, false); bindFocus($view);
   $view.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => openSheet(null, b.dataset.add)));
   document.getElementById("wPrev").addEventListener("click", () => { weekCursor = addDays(weekCursor,-7); render(); });
   document.getElementById("wNext").addEventListener("click", () => { weekCursor = addDays(weekCursor,7); render(); });
@@ -743,7 +792,7 @@ function renderSettings(){
   on("addCat", addCat);
   document.getElementById("newCat").addEventListener("keydown", e => { if (e.key==="Enter") { e.preventDefault(); addCat(); } });
   /* copia */
-  const json = () => JSON.stringify({app:"mis-tareas",version:2,exported:new Date().toISOString(),cats:state.cats,tasks:state.tasks},null,1);
+  const json = () => JSON.stringify({app:"mis-tareas",version:2,exported:new Date().toISOString(),cats:state.cats,tasks:state.tasks,focus:state.focus},null,1);
   const mark = () => { state.lastBackup = Date.now(); state.snooze = 0; save(); };
   function showExport(){ const b = document.getElementById("exportBox"); b.value = json(); b.hidden = false; b.focus(); b.select(); mark(); }
   on("dl", () => {
@@ -773,6 +822,7 @@ function restore(txt){
     if (!Array.isArray(tasks) || tasks.some(t => !t || typeof t.title!=="string" || !/^(\d{4}-\d{2}-\d{2})?$/.test(t.date||""))) throw 0;
     state.tasks = tasks.map(t => Object.assign(DEF_TASK(),{id:uid()},t));
     if (data && Array.isArray(data.cats)) state.cats = data.cats;
+    if (data && data.focus && typeof data.focus === "object") state.focus = data.focus;
     save(); render(); toast("Copia restaurada: "+tasks.length+" tareas");
   } catch(e) { toast("Ese archivo no es una copia válida de Mis Tareas"); }
 }
