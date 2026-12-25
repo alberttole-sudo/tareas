@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F1E3D">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icono-v2-192.png">
+<link rel="apple-touch-icon" href="icono-v2-192.png">
 <title>Mis Tareas</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
@@ -271,6 +271,83 @@ ol.steps b{color:var(--ink)}
 .wfocus{margin:12px 0 4px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:380px){.hday{font-size:30px}.cell{min-height:70px}.chip{font-size:9.5px}.tab{font-size:11px}}
+.famm{position:fixed;inset:0;z-index:9999;background:rgba(8,14,30,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.famm-b{width:100%;max-width:460px;background:var(--surface,#fff);color:var(--ink,#131B2E);border-radius:18px;padding:18px 18px 14px;font-family:var(--f-ui,system-ui,sans-serif);box-shadow:0 10px 40px rgba(0,0,0,.35);max-height:85vh;overflow:auto}
+.famm-b h3{margin:0 0 8px;font-size:19px;font-weight:700}
+.famm-b p{margin:6px 0;font-size:14.5px;line-height:1.4}
+.famm-b ul{margin:6px 0 8px;padding-left:20px;font-size:14.5px;line-height:1.5}
+.famm-w{color:#9A3B2E;font-weight:600}
+.famm-r{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.famm-r button{font:600 14.5px var(--f-ui,system-ui,sans-serif);border-radius:12px;padding:10px 16px;border:1px solid var(--line,#E3E7F0);background:transparent;color:inherit}
+.famm-r .famm-y{background:#0B1733;border-color:#0B1733;color:#fff}
+.famcard .famrow{flex-wrap:wrap;gap:8px}
+.famwhen{font-size:13.5px;margin:10px 0 0;color:var(--muted,#667089)}
+.famwhen.due{color:#B26A1A;font-weight:600}
+.famtip{font-size:12.5px;color:var(--muted,#667089);margin:6px 0 0;line-height:1.4}
+.fammore{margin-top:12px;border-top:1px solid var(--line,#E3E7F0);padding-top:8px}
+.fammore summary{cursor:pointer;font-size:13.5px;color:var(--muted,#667089);font-weight:600;padding:4px 0}
+.fammore[open] summary{margin-bottom:6px}
+/* familia: transiciones, pestañas, hora del día, vacíos, tachado */
+@keyframes famIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#view.famvt{animation:famIn .26s cubic-bezier(.2,.7,.3,1) both}
+.tab{position:relative}
+.tab[aria-current="page"] svg{animation:famTabPop .45s cubic-bezier(.2,1.7,.4,1) both}
+.tab[aria-current="page"]::before{content:"";position:absolute;top:6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--bar-active,var(--gold));box-shadow:0 0 8px var(--bar-active,var(--gold));animation:famDot .4s ease-out both}
+@keyframes famTabPop{0%{transform:translateY(3px) scale(.82)}60%{transform:translateY(-2px) scale(1.12)}100%{transform:none}}
+@keyframes famDot{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+body[data-tod] .hero{background-image:radial-gradient(circle at 88% 0%,rgba(226,194,122,.26),transparent 46%),radial-gradient(circle at 0% 100%,rgba(70,110,200,.34),transparent 60%)}
+body[data-tod="dawn"] .hero{background-image:radial-gradient(circle at 85% 0%,rgba(244,190,160,.30),transparent 48%),radial-gradient(circle at 0% 100%,rgba(226,194,122,.24),transparent 60%)}
+body[data-tod="eve"] .hero{background-image:radial-gradient(circle at 88% 4%,rgba(240,176,120,.28),transparent 48%),radial-gradient(circle at 0% 100%,rgba(60,95,190,.38),transparent 60%)}
+body[data-tod="night"] .hero{background-image:radial-gradient(circle at 86% 0%,rgba(170,195,255,.20),transparent 46%),radial-gradient(circle at 0% 100%,rgba(40,70,160,.42),transparent 60%)}
+.famart{width:96px;height:64px;display:block;margin:0 auto 8px;color:var(--gold,#B08A3E);opacity:.85}
+.famsw{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;cursor:pointer}
+.famsw input{position:absolute;opacity:0;pointer-events:none}
+.famsw i{flex:none;width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.famsw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.famsw input:checked + i{background:var(--ink,#0F1E3D)}
+.famsw input:checked + i::after{transform:translateX(18px)}
+@keyframes famStrike{from{background-size:0 2px}to{background-size:100% 2px}}
+@media (prefers-reduced-motion: reduce){#view.famvt,.tab[aria-current="page"] svg,.tab[aria-current="page"]::before{animation:none!important}}
+
+/* cabecera azul de la familia (Tareas y Cuentas): las mismas piezas de siempre, sobre la tarjeta */
+:root{--hero-bg:#0F1E3D;--hero-ink:#F6F1E6;--hero-muted:#9AA6C2;--hero-gold:#D2B67E;--ring-track:#2A3A62}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hero-bg:#15254A;--hero-ink:#F1ECE1}}
+:root[data-theme="dark"]{--hero-bg:#15254A;--hero-ink:#F1ECE1}
+body.hero-on::before{background:var(--hero-bg)}
+.famhero{background-color:var(--hero-bg);color:var(--hero-ink);margin:-18px calc(-1 * max(16px, env(safe-area-inset-right,0px))) 0 calc(-1 * max(16px, env(safe-area-inset-left,0px)));padding:16px max(16px, env(safe-area-inset-right,0px)) 22px max(16px, env(safe-area-inset-left,0px));border-radius:0 0 28px 28px}
+.famhero .eyebrow{color:var(--hero-gold)}
+.famhero .hday,.famhero .mhead h1{color:var(--hero-ink)}
+.famhero .hday em,.famhero .mhead h1 em{color:var(--hero-gold)}
+.famhero .hsub,.famhero .mhead .sub2,.famhero .dline{color:var(--hero-muted)!important}
+.famhero .icbtn,.famhero .pill,.famhero .srch{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.18)!important;color:var(--hero-ink)!important}
+.famhero .rule{background:rgba(255,255,255,.14)}
+.famhero .rule::after{background:var(--hero-gold)}
+.famhero .hsub{border-bottom:2px solid rgba(255,255,255,.14)!important}
+.famhero .hsub::after{bottom:-2px!important;height:2px!important;background:var(--hero-gold)!important}
+.famhero .rule{height:2px!important;background:rgba(255,255,255,.14)!important}
+.famhero .rule::after{top:0!important;height:2px!important;background:var(--hero-gold)!important}
+/* Tareas */
+.famhero .focus{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);border-left-color:var(--hero-gold);color:var(--hero-ink)}
+.famhero .focus *{color:inherit}
+.famhero .focus .fl{color:var(--hero-gold)}
+.famhero .progress{color:var(--hero-muted)}
+.famhero .segs i{background:rgba(255,255,255,.16)}
+.famhero .segs i.on,.famhero .progress.all .segs i{background:var(--hero-gold)}
+.famhero .progress.all span{color:var(--hero-gold)}
+.task.just .ttl{text-decoration:none!important;background-image:linear-gradient(var(--muted),var(--muted));background-repeat:no-repeat;background-position:0 56%;background-size:100% 2px;animation:famStrike .35s ease-out both}
+/* Cuentas */
+.famhero .sum div{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}
+.famhero .sum small{color:var(--hero-muted)}
+.famhero .sum b{color:var(--hero-ink)}
+.famhero .sum .in b{color:#9FD8B4}
+.famhero .sum .bal{background:rgba(210,182,126,.18);border-color:rgba(210,182,126,.4)}
+.famhero .sum .bal small{color:var(--hero-gold);opacity:1}
+.famhero .sum .bal b{color:var(--hero-gold)}
+.famhero .sum .bal.neg b{color:#F2A28F}
+.famhero .cmp,.famhero .kinds{color:var(--hero-muted)}
+.famhero .cmp b.down{color:#9FD8B4}
+.famhero .cmp b.up{color:#F2A28F}
+.famhero .kinds b{color:var(--hero-ink)}
 </style>
 </head>
 <body>
@@ -303,6 +380,154 @@ ol.steps b{color:var(--ink)}
 (function(){
 "use strict";
 const KEY = "mistareas.v1";
+
+window.FAM2 = {art:"lista", tick:".task .check", host:".task", doneCls:"done", hero:".eyebrow,.hday,.hsub,.mhead,.focus,.progress"};
+
+/* ===== Detalles de la familia (de Propósitos): hora del día, sonidos, transiciones, vacíos ilustrados y tachado ===== */
+const FAM_ART = {
+  pesa:'<path d="M14 54h68"/><rect x="20" y="22" width="8" height="24" rx="2"/><rect x="29" y="27" width="6" height="14" rx="1.5"/><rect x="61" y="27" width="6" height="14" rx="1.5"/><rect x="68" y="22" width="8" height="24" rx="2"/><path d="M35 34h26"/><path d="M78 10l1.6 3.8 3.8 1.6-3.8 1.6L78 21l-1.6-4-3.8-1.6 3.8-1.6z"/>',
+  ruta:'<path d="M12 54h72"/><path d="M28 54a20 20 0 0 1 40 0"/><path d="M48 22v-8M30 30l-5-5M66 30l5-5M20 44h-6M82 44h-6"/><path d="M40 46l6 6 11-12"/>',
+  lista:'<rect x="30" y="12" width="36" height="46" rx="4"/><path d="M40 12v-3h16v3"/><path d="M37 26l3 3 5-5M49 27h10M37 38l3 3 5-5M49 39h10M37 50h4M49 50h8"/><path d="M76 16l1.4 3.4 3.4 1.4-3.4 1.4L76 26l-1.4-3.8-3.4-1.4 3.4-1.4z"/>',
+  monedas:'<ellipse cx="36" cy="48" rx="14" ry="5"/><path d="M22 48v-6c0 2.8 6.3 5 14 5s14-2.2 14-5v6"/><ellipse cx="36" cy="38" rx="14" ry="5"/><path d="M22 38v-6c0 2.8 6.3 5 14 5s14-2.2 14-5v6"/><ellipse cx="36" cy="28" rx="14" ry="5"/><rect x="56" y="24" width="26" height="30" rx="4"/><path d="M56 32h26M74 42h4"/>'
+};
+function famTod(){ const h = new Date().getHours(); document.body.dataset.tod = h >= 6 && h < 10 ? "dawn" : h < 17 ? "day" : h < 21 ? "eve" : "night"; }
+famTod(); setInterval(famTod, 10*60*1000);
+let famAC = null;
+const famSoundOn = () => { try { return localStorage.getItem("familia.sound") !== "0"; } catch(e) { return true; } };
+function famTick(){
+  if (!famSoundOn()) return;
+  try { famAC = famAC || new (window.AudioContext || window.webkitAudioContext)(); if (famAC.state === "suspended") famAC.resume(); } catch(e) { return; }
+  const a = famAC, t0 = a.currentTime;
+  [[0, .035, 3200, .5], [.045, .03, 2200, .3]].forEach(([dt, dur, fq, gn]) => {
+    const n = Math.floor(a.sampleRate*dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/n, 3);
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = buf; f.type = "bandpass"; f.frequency.value = fq; f.Q.value = 1.3; g.gain.value = gn;
+    s.connect(f); f.connect(g); g.connect(a.destination); s.start(t0 + dt); });
+}
+/* marcar algo como hecho: sonido suave y tachado animado */
+document.addEventListener("click", e => {
+  const C = window.FAM2 || {}; if (!C.tick || !e.target.closest) return;
+  const t = e.target.closest(C.tick); if (!t) return;
+  const host = C.host ? t.closest(C.host) : null;
+  if (host && C.doneCls && host.classList.contains(C.doneCls)) return;
+  famTick(); if (host) host.classList.add("just");
+}, true);
+let famKey = "";
+function famAfter(){
+  const C = window.FAM2 || {};
+  /* cabecera azul: envuelve las piezas de cabecera tal como están, sin quitar nada */
+  if (C.hero && $view.firstElementChild && !$view.querySelector(":scope > .hero")) {
+    const parts = []; let el = $view.firstElementChild;
+    while (el && el.matches(C.hero)) { parts.push(el); el = el.nextElementSibling; }
+    if (parts.length) { const s = document.createElement("section"); s.className = "hero famhero"; parts[0].parentNode.insertBefore(s, parts[0]); parts.forEach(p => s.appendChild(p)); }
+    document.body.classList.toggle("hero-on", !!parts.length);
+  }
+  /* vacíos con ilustración */
+  if (C.art && FAM_ART[C.art]) $view.querySelectorAll("div.empty:not(.famhas):not(.focus)").forEach(x => { x.classList.add("famhas"); x.insertAdjacentHTML("afterbegin", '<svg class="famart" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+FAM_ART[C.art]+'</svg>'); });
+  /* sonidos en Ajustes */
+  if (view === "ajustes" && !document.getElementById("famSnd")) {
+    const cards = $view.querySelectorAll(".card"), at = cards[cards.length-1];
+    const card = document.createElement("div"); card.className = "card"; card.innerHTML = '<h2>Sonidos</h2><p>Un clic suave al marcar algo como hecho. Se aplica a todas las apps de la familia.</p><label class="famsw"><span>Sonidos</span><input type="checkbox" id="famSnd"'+(famSoundOn() ? ' checked' : '')+'><i></i></label>';
+    if (at) at.parentNode.insertBefore(card, at); else $view.appendChild(card);
+    document.getElementById("famSnd").addEventListener("change", e => { try { localStorage.setItem("familia.sound", e.target.checked ? "1" : "0"); } catch(x) {} if (e.target.checked) famTick(); });
+  }
+  /* transición suave al cambiar de pantalla */
+  const h1 = $view.querySelector("h1"), key = view + "|" + (h1 ? h1.textContent : "");
+  if (key !== famKey) { if (famKey) { $view.classList.remove("famvt"); void $view.offsetWidth; $view.classList.add("famvt"); } famKey = key; }
+}
+const _famRender0 = render;
+render = function(){ _famRender0.apply(this, arguments); try { famAfter(); } catch(e) {} };
+
+/* ===== Copia de la familia de apps: las cinco comparten almacenamiento, así que un archivo lo guarda todo ===== */
+const FAM_NAMES = {"mispropositos.v1":"Mis Propósitos", "gymdieta.v1":"Gym y Dieta", "misrutinas.v1":"Mis Rutinas", "mistareas.v1":"Mis Tareas", "miscuentas.v1":"Mis Cuentas"};
+const FAM_IDB = [["mispropositos-fotos","f"]];
+const FAM_DAY = 86400000, FAM_MES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const famGet = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
+function famLast(own){ return Math.max(+famGet("familia.lastBackup") || 0, +own || 0) || null; }
+function famLastTxt(own){
+  const l = famLast(own); if (!l) return "Todavía no has hecho ninguna copia.";
+  const d = Math.floor((Date.now() - l) / FAM_DAY), f = new Date(l);
+  return "Última copia: "+(d <= 0 ? "hoy" : d === 1 ? "ayer" : "hace "+d+" días")+" ("+f.getDate()+" "+FAM_MES[f.getMonth()]+").";
+}
+function famDays(own){ const l = famLast(own); return l ? Math.floor((Date.now() - l) / FAM_DAY) : null; }
+function famDue(own, since){ const l = famLast(own) || +since || Date.now(); return Date.now() - l > 30*FAM_DAY && (+famGet("familia.snooze") || 0) < Date.now(); }
+function famSnooze(){ try { localStorage.setItem("familia.snooze", String(Date.now() + 7*FAM_DAY)); } catch(e) {} }
+function famMark(){ try { localStorage.setItem("familia.lastBackup", String(Date.now())); localStorage.removeItem("familia.snooze"); } catch(e) {} }
+function famIdbRead(name, store){
+  return new Promise(ok => { try {
+    let fresh = false; const r = indexedDB.open(name);
+    r.onupgradeneeded = () => { fresh = true; };
+    r.onsuccess = () => { const db = r.result;
+      if (fresh || !db.objectStoreNames.contains(store)) { db.close(); if (fresh) { try { indexedDB.deleteDatabase(name); } catch(e) {} } ok(null); return; }
+      const out = {}, c = db.transaction(store, "readonly").objectStore(store).openCursor();
+      c.onsuccess = () => { const cur = c.result; if (cur) { out[cur.key] = cur.value; cur.continue(); } else { db.close(); ok(out); } };
+      c.onerror = () => { db.close(); ok(null); }; };
+    r.onerror = () => ok(null);
+  } catch(e) { ok(null); } });
+}
+function famIdbWrite(name, store, obj){
+  return new Promise(ok => { try {
+    const r = indexedDB.open(name, 1);
+    r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(store)) r.result.createObjectStore(store); };
+    r.onsuccess = () => { const db = r.result, t = db.transaction(store, "readwrite"), s = t.objectStore(store); Object.keys(obj).forEach(k => s.put(obj[k], k)); t.oncomplete = () => { db.close(); ok(true); }; t.onerror = () => { db.close(); ok(false); }; };
+    r.onerror = () => ok(false);
+  } catch(e) { ok(false); } });
+}
+async function famCollect(){
+  const keys = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && !k.startsWith("familia.")) keys[k] = localStorage.getItem(k); }
+  const idb = {}; for (const [n, s] of FAM_IDB) { const d = await famIdbRead(n, s); if (d && Object.keys(d).length) idb[n] = {store:s, data:d}; }
+  return {format:"familia-apps", v:1, exported:new Date().toISOString(), keys, idb};
+}
+async function famSave(){
+  const d = await famCollect(), txt = JSON.stringify(d), day = new Date().toISOString().slice(0,10), name = "copia-mis-apps-"+day;
+  try {
+    let f = new File([txt], name+".json", {type:"application/json"});
+    if (!(navigator.canShare && navigator.canShare({files:[f]}))) f = new File([txt], name+".txt", {type:"text/plain"});
+    if (navigator.canShare && navigator.canShare({files:[f]})) { await navigator.share({files:[f], title:"Copia de mis apps"}); famMark(); return "shared"; }
+  } catch(e) { if (e && e.name === "AbortError") return "cancel"; }
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], {type:"application/json"})); a.download = name+".json"; document.body.appendChild(a); a.click(); a.remove(); famMark(); return "downloaded"; }
+  catch(e) { return "error"; }
+}
+function famModal(html, okLabel, onOk){
+  const w = document.createElement("div"); w.className = "famm";
+  w.innerHTML = '<div class="famm-b" role="dialog" aria-modal="true">'+html+'<div class="famm-r"><button type="button" class="famm-n">Cancelar</button><button type="button" class="famm-y">'+okLabel+'</button></div></div>';
+  document.body.appendChild(w);
+  const close = () => w.remove();
+  w.addEventListener("click", e => { if (e.target === w) close(); });
+  w.querySelector(".famm-n").addEventListener("click", close);
+  w.querySelector(".famm-y").addEventListener("click", () => { close(); onOk(); });
+}
+const famEsc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* devuelve true si era una copia de la familia (y se encarga de ella); si no, la app usa su restauración de siempre */
+function famRestore(txt){
+  let d; try { d = JSON.parse(txt); } catch(e) { return false; }
+  if (!d || d.format !== "familia-apps" || !d.keys) return false;
+  const ks = Object.keys(d.keys), known = ks.filter(k => FAM_NAMES[k]).map(k => FAM_NAMES[k]), other = ks.filter(k => !FAM_NAMES[k]).length, nPh = d.idb && d.idb["mispropositos-fotos"] ? Object.keys(d.idb["mispropositos-fotos"].data).length : 0;
+  const when = d.exported ? new Date(d.exported) : null;
+  famModal('<h3>Restaurar copia de tus apps</h3><p>Copia'+(when ? ' del '+when.getDate()+' '+FAM_MES[when.getMonth()]+' '+when.getFullYear() : '')+'. Contiene:</p><ul>'+known.map(n => '<li>'+famEsc(n)+'</li>').join("")+(other ? '<li>Otras apps ('+other+' bloque'+(other===1?'':'s')+' de datos: Tareas, Cuentas…)</li>' : '')+(nPh ? '<li>'+nPh+' foto'+(nPh===1?'':'s')+' de Propósitos</li>' : '')+'</ul><p class="famm-w">Se sustituirán los datos de esas apps en este móvil por los de la copia.</p>', "Restaurar", async () => {
+    try { ks.forEach(k => { if (!k.startsWith("familia.")) localStorage.setItem(k, d.keys[k]); }); } catch(e) { alert("No se pudo restaurar: falta espacio en el móvil."); return; }
+    if (d.idb) for (const n of Object.keys(d.idb)) await famIdbWrite(n, d.idb[n].store, d.idb[n].data);
+    location.reload();
+  });
+  return true;
+}
+function famReadFile(input, onSingle){
+  input.addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; const rd = new FileReader(); rd.onload = () => { if (!famRestore(rd.result)) onSingle(rd.result); }; rd.readAsText(f); });
+}
+function famCard(own, appName){
+  return '<div class="card famcard"><h2>Copia de seguridad</h2><p>Una sola copia con los datos de todas tus apps: Propósitos, Gym y Dieta, Rutinas, Tareas y Cuentas. Guárdala en Google Drive para que no dependa del móvil.</p>'
+    +'<div class="row famrow"><button class="btn primary pri" type="button" id="famSave">Guardar copia en…</button><label class="btn" for="famFile">Restaurar copia</label><input type="file" id="famFile" accept=".json,.txt,application/json,text/plain" hidden></div>'
+    +'<p class="famwhen'+(famDue(own, 1) ? ' due' : '')+'">'+famLastTxt(own)+'</p>'
+    +'<p class="famtip">«Guardar copia en…» abre el menú de compartir: elige <b>Drive</b>. Para restaurar, el selector de archivos también deja elegirla desde Drive.</p>';
+}
+function famBind(onSingle, after){
+  const b = document.getElementById("famSave");
+  if (b) b.addEventListener("click", async () => { b.disabled = true; const r = await famSave(); b.disabled = false;
+    if (r === "shared" || r === "downloaded") { if (after) after(); famToast(r === "shared" ? "Copia guardada" : "Copia descargada. Súbela a Drive desde Archivos"); } else if (r === "error") famToast("No se pudo crear la copia"); });
+  const f = document.getElementById("famFile"); if (f) famReadFile(f, onSingle);
+}
+const famToast = m => { if (typeof toast === "function") toast(m); };
+
 const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const MES_C = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
@@ -536,7 +761,7 @@ function bindSwipe(li, onRight, onLeft){
 function backupDue(){
   const real = state.tasks.some(t => !t.ex);
   const ref = state.lastBackup || state.since;
-  return real && Date.now() - ref > 30*DAY && !(state.snooze && state.snooze > Date.now());
+  return real && famDue(state.lastBackup, state.since) && !(state.snooze && state.snooze > Date.now());
 }
 
 /* ---------- vista Hoy ---------- */
@@ -611,7 +836,7 @@ function renderToday(){
   on("tgDone", () => { showDone = !showDone; render(); });
   on("rmEx", () => { state.tasks = state.tasks.filter(t => !t.ex); save(); render(); toast("Ejemplos eliminados"); });
   on("bkGo", () => go("ajustes"));
-  on("bkLater", () => { state.snooze = Date.now() + 7*DAY; save(); render(); });
+  on("bkLater", () => { famSnooze(); state.snooze = Date.now() + 7*DAY; save(); render(); });
   on("allToday", () => {
     const moved = late.map(o => [o.t, o.t.date]);
     moved.forEach(([t]) => t.date = td); save(); render();
@@ -759,14 +984,13 @@ function renderSettings(){
        +(paletteFor===c.id ? '<div class="palette">'+COLORS.map(col => '<button type="button" style="--cat:'+col+'" data-col="'+col+'" data-for="'+c.id+'" aria-pressed="'+(col===c.color)+'" aria-label="Color"></button>').join("")+'</div>' : '')
        +'</div>').join("")
    +'</div><div class="catrow"><input type="text" id="newCat" maxlength="24" placeholder="Nueva categoría (ej.: Estudios)"><button class="btn" type="button" id="addCat">Añadir</button></div></div>'
-   +'<div class="card"><h2>Guardar una copia</h2><p>Descarga un archivo con todas tus tareas, o copia los datos para guardarlos donde quieras (por ejemplo, en un correo a ti mismo).</p>'
+   +famCard(state.lastBackup)+'<details class="fammore"><summary>Más opciones: solo Mis Tareas</summary>'
    +'<div class="row"><button class="btn primary" type="button" id="dl">Descargar copia</button><button class="btn" type="button" id="cp">Copiar datos</button></div>'
-   +'<div class="backup-when">'+lbTxt+'</div>'
-   +'<textarea class="data" id="exportBox" readonly hidden aria-label="Datos exportados"></textarea></div>'
-   +'<div class="card"><h2>Restaurar una copia</h2><p>Elige el archivo de copia, o pega los datos copiados y pulsa Restaurar. Esto sustituye las tareas actuales.</p>'
-   +'<div class="row"><label class="btn" for="file" style="display:inline-block">Elegir archivo</label><input type="file" id="file" accept=".json,application/json" hidden></div>'
+   +'<textarea class="data" id="exportBox" readonly hidden aria-label="Datos exportados"></textarea>'
+   +'<p style="margin-top:12px">Restaurar solo esta app: elige el archivo o pega los datos.</p>'
+   +'<div class="row"><label class="btn" for="file" style="display:inline-block">Elegir archivo</label><input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden></div>'
    +'<textarea class="data" id="importBox" placeholder="…o pega aquí los datos" aria-label="Pegar datos"></textarea>'
-   +'<div class="row" style="margin-top:8px"><button class="btn" type="button" id="restore">Restaurar</button></div></div>'
+   +'<div class="row" style="margin-top:8px"><button class="btn" type="button" id="restore">Restaurar</button></div></details></div>'
    +'<div class="card"><h2>Instalar en Android</h2><ol class="steps"><li>Abre la app en <b>Chrome</b>.</li><li>Toca el menú <b>⋮</b> arriba a la derecha.</li><li>Elige <b>Añadir a pantalla de inicio</b> → <b>Instalar</b>.</li></ol></div>'
    +'<div class="card"><h2>Empezar de cero</h2><p>Borra todas las tareas de este móvil.</p>'
    +(confirmWipe
@@ -807,11 +1031,9 @@ function renderSettings(){
     const txt = json();
     try { navigator.clipboard.writeText(txt).then(() => { mark(); render(); toast("Datos copiados"); }, showExport); } catch(e) { showExport(); }
   });
-  document.getElementById("file").addEventListener("change", e => {
-    const f = e.target.files[0]; if (!f) return;
-    const r = new FileReader(); r.onload = () => restore(r.result); r.readAsText(f);
-  });
-  on("restore", () => restore(document.getElementById("importBox").value));
+  famReadFile(document.getElementById("file"), restore);
+  on("restore", () => { const t = document.getElementById("importBox").value; if (!famRestore(t)) restore(t); });
+  famBind(restore, () => render());
   on("wipe", () => { confirmWipe = true; render(); });
   on("wipeYes", () => { state.tasks = []; save(); confirmWipe = false; render(); toast("Tareas borradas"); });
   on("wipeNo", () => { confirmWipe = false; render(); });
